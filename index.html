@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769e8">
+<title>林池商行 · 收款管理平台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:#15213b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh}.hidden{display:none!important}
+.auth{min-height:100vh;padding:34px 18px;display:flex;align-items:center;justify-content:center}
+.auth-card{width:min(430px,100%);background:#fff;border-radius:28px;padding:28px 24px;box-shadow:0 18px 55px rgba(28,71,125,.12)}
+.logo{width:62px;height:62px;border-radius:19px;background:#1769e8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;margin-bottom:18px}
+.brand{font-size:30px;font-weight:850;margin:0}.sub{color:#8b9ab0;margin:8px 0 24px}
+.tabs{display:flex;background:#f1f5fa;border-radius:18px;padding:5px;margin-bottom:22px}.tab{flex:1;padding:14px;border-radius:14px;background:transparent;color:#8a98ad;font-weight:800}.tab.active{background:#fff;color:#1769e8;box-shadow:0 5px 15px rgba(30,70,120,.08)}
+label{display:block;font-weight:700;color:#687a93;margin:15px 0 8px}input,select,textarea{width:100%;border:1px solid #d9e2ee;background:#fff;border-radius:14px;padding:14px 15px;outline:none;color:#17233a}input:focus,select:focus,textarea:focus{border-color:#1769e8;box-shadow:0 0 0 3px rgba(23,105,232,.1)}textarea{min-height:90px;resize:vertical}
+.primary{width:100%;background:#1769e8;color:#fff;padding:15px;border-radius:14px;font-weight:800;margin-top:20px}.secondary{background:#fff;border:1px solid #dce5f0;color:#1769e8;padding:12px 16px;border-radius:12px;font-weight:750}
+.demo{text-align:center;color:#96a4b8;font-size:13px;margin-top:16px}.msg{min-height:20px;text-align:center;color:#e34d59;font-size:13px;margin-top:10px}
+.shell{max-width:1180px;margin:auto;padding-bottom:92px}.top{background:#fff;border-bottom:1px solid #e4ebf3;position:sticky;top:0;z-index:10}.top-in{height:72px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}.top-brand{display:flex;gap:11px;align-items:center}.mini{width:42px;height:42px;border-radius:13px;background:#1769e8;color:#fff;display:grid;place-items:center;font-weight:850}.top-title{font-weight:850}.verified{font-size:11px;color:#16a05a;background:#e9f9ef;padding:3px 7px;border-radius:99px;margin-left:5px}
+.content{padding:18px}.welcome{margin:8px 0 18px}.welcome h1{margin:0 0 5px;font-size:26px}.muted{color:#91a0b3}
+.balance{background:linear-gradient(135deg,#1769e8,#3181ef);color:#fff;border-radius:25px;padding:24px;box-shadow:0 14px 32px rgba(23,105,232,.2)}.balance .caption{opacity:.82}.amount{font-size:38px;font-weight:900;margin:10px 0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:rgba(255,255,255,.13);border-radius:14px;padding:10px}.stat b{display:block;font-size:17px}.stat span{font-size:12px;opacity:.8}
+.section{margin-top:20px}.section h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#fff;border:1px solid #e1e8f1;border-radius:19px;padding:17px;min-height:130px;box-shadow:0 6px 22px rgba(24,55,95,.04)}.pay-icon{font-size:28px}.card h3{margin:9px 0 4px}.card p{margin:0;color:#92a0b2;font-size:13px}.card:hover{border-color:#1769e8;transform:translateY(-1px)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e9f1;z-index:20}.nav{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav button{padding:10px 5px 12px;background:#fff;color:#93a1b4}.nav button.active{color:#1769e8;font-weight:800}.nav i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.list{background:#fff;border-radius:18px;border:1px solid #e2e9f1;overflow:hidden}.row{padding:15px;border-bottom:1px solid #edf1f6;display:flex;justify-content:space-between;gap:10px}.row:last-child{border:0}.tag{padding:4px 8px;border-radius:99px;background:#eef5ff;color:#1769e8;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(15,28,50,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}.modal.show{display:flex}.sheet{background:#fff;width:min(600px,100%);border-radius:25px 25px 0 0;padding:22px;max-height:90vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center}.close{background:#eef3f8;border-radius:50%;width:36px;height:36px}
+.actions{display:flex;gap:10px;margin-top:14px}.actions>*{flex:1}.qr{width:190px;height:190px;margin:15px auto;border:12px solid #fff;box-shadow:0 0 0 1px #dce5ef;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0/18px 18px}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.kpi .card{min-height:auto}.big{font-size:25px;font-weight:850;margin-top:5px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.amount{font-size:34px}.shell{width:100%}}
+@media(max-width:430px){.content{padding:14px}.auth-card{padding:24px 18px}.brand{font-size:27px}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth">
+  <div class="auth-card">
+    <div class="logo">LC</div><h1 class="brand">林池商行</h1><p class="sub">专业 · 安全 · 简洁的收款管理平台</p>
+    <div class="tabs"><button class="tab active" data-auth="login">登录</button><button class="tab" data-auth="register">注册</button></div>
+    <form id="loginForm">
+      <label>账号</label><input id="loginUser" autocomplete="username" placeholder="请输入账号或邮箱">
+      <label>密码</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="请输入密码">
+      <button class="primary">登录</button><div class="demo">演示账号：demo　密码：123456</div><div id="loginMsg" class="msg"></div>
+    </form>
+    <form id="regForm" class="hidden">
+      <label>商户名称</label><input id="regName" placeholder="例如：林池商行">
+      <label>联系人</label><input id="regContact" placeholder="请输入联系人">
+      <label>邮箱</label><input id="regEmail" type="email" placeholder="请输入邮箱">
+      <label>设置密码</label><input id="regPass" type="password" placeholder="至少6位">
+      <button class="primary">创建商户账号</button><div id="regMsg" class="msg"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+<header class="top"><div class="top-in"><div class="top-brand"><div class="mini">LC</div><div><div class="top-title">林池商行 <span class="verified">已认证</span></div><div class="muted" style="font-size:12px">商户管理中心</div></div></div><button class="secondary" id="logout">退出</button></div></header>
+<main class="shell">
+<div class="content">
+<section id="home" class="page active">
+<div class="welcome"><h1>商户概览</h1><div class="muted">欢迎回来，<span id="merchantName">林池商行</span></div></div>
+<div class="balance"><div class="caption">今日可用余额（元）</div><div class="amount" id="balance">¥12,680.00</div><div class="stats"><div class="stat"><b>¥3,280</b><span>今日收款</span></div><div class="stat"><b>28</b><span>今日订单</span></div><div class="stat"><b>92.86%</b><span>成功率</span></div></div></div>
+<div class="section"><h2>收款方式</h2><div class="grid">
+<button class="card" onclick="openPay('微信支付')"><div class="pay-icon">🟢</div><h3>微信支付</h3><p>创建微信收款订单</p></button>
+<button class="card" onclick="openPay('支付宝')"><div class="pay-icon">🔵</div><h3>支付宝</h3><p>创建支付宝收款订单</p></button>
+<button class="card" onclick="openPay('USDT')"><div class="pay-icon">₮</div><h3>USDT</h3><p>TRC20 数字货币收款</p></button>
+</div></div>
+<div class="section"><h2>商户 KPI</h2><div class="kpi"><div class="card"><div class="muted">本月收款额</div><div class="big">¥86,420</div></div><div class="card"><div class="muted">本月订单</div><div class="big">186</div></div><div class="card"><div class="muted">支付成功率</div><div class="big">94.62%</div></div><div class="card"><div class="muted">平均订单金额</div><div class="big">¥464.62</div></div></div></div>
+</section>
+
+<section id="collect" class="page"><h1>创建收款</h1><p class="muted">选择收款方式并创建订单</p><div class="grid">
+<button class="card" onclick="openPay('微信支付')"><div class="pay-icon">🟢</div><h3>微信支付</h3><p>人民币收款</p></button>
+<button class="card" onclick="openPay('支付宝')"><div class="pay-icon">🔵</div><h3>支付宝</h3><p>人民币收款</p></button>
+<button class="card" onclick="openPay('USDT')"><div class="pay-icon">₮</div><h3>USDT</h3><p>TRC20 收款</p></button>
+</div></section>
+
+<section id="orders" class="page"><h1>订单中心</h1><div style="margin:14px 0"><input id="orderSearch" placeholder="搜索订单号、备注、支付方式"></div><div id="orderList" class="list"></div></section>
+
+<section id="mine" class="page"><h1>我的</h1><div class="card" style="margin-bottom:12px"><h3 id="mineName">林池商行</h3><p>商户 ID：LC10086</p><p>账户状态：<span style="color:#16a05a">已认证</span></p></div>
+<div class="list"><button class="row" onclick="openInfo('商户资料')"><span>商户注册信息</span><b>›</b></button><button class="row" onclick="openInfo('收款二维码')"><span>商户专用收款二维码</span><b>›</b></button><button class="row" onclick="openInfo('USDT 地址')"><span>USDT 收款地址（TRC20）</span><b>›</b></button><button class="row" onclick="openInfo('安全设置')"><span>安全设置</span><b>›</b></button></div></section>
+</div>
+</main>
+<nav class="bottom"><div class="nav">
+<button class="active" data-page="home"><i>⌂</i>首页</button><button data-page="collect"><i>＋</i>收款</button><button data-page="orders"><i>▤</i>订单</button><button data-page="mine"><i>○</i>我的</button>
+</div></nav>
+</div>
+
+<div id="modal" class="modal"><div class="sheet"><div class="sheet-head"><h2 id="modalTitle">创建收款订单</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const state={orders:JSON.parse(localStorage.getItem('lc_orders')||'[]')};
+function save(){localStorage.setItem('lc_orders',JSON.stringify(state.orders))}
+document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('loginForm').classList.toggle('hidden',b.dataset.auth!=='login');$('regForm').classList.toggle('hidden',b.dataset.auth!=='register')});
+$('loginForm').onsubmit=e=>{e.preventDefault();let u=$('loginUser').value.trim(),p=$('loginPass').value;if((u==='demo'&&p==='123456')||(u&&p.length>=6)){localStorage.setItem('lc_login','1');$('auth').classList.add('hidden');$('app').classList.remove('hidden');}else $('loginMsg').textContent='账号或密码不正确'};
+$('regForm').onsubmit=e=>{e.preventDefault();let n=$('regName').value.trim(),c=$('regContact').value.trim(),em=$('regEmail').value.trim(),p=$('regPass').value;if(!n||!c||!em||p.length<6){$('regMsg').textContent='请完整填写信息，密码至少6位';return}localStorage.setItem('lc_merchant',JSON.stringify({name:n,contact:c,email:em}));$('regMsg').style.color='#16a05a';$('regMsg').textContent='注册成功，请切换到登录';document.querySelector('[data-auth="login"]').click();$('loginUser').value=em};
+function boot(){let m=JSON.parse(localStorage.getItem('lc_merchant')||'null');if(m){$('merchantName').textContent=m.name;$('mineName').textContent=m.name}if(localStorage.getItem('lc_login')==='1'){$('auth').classList.add('hidden');$('app').classList.remove('hidden')}renderOrders()}
+boot();
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(b.dataset.page).classList.add('active');renderOrders()});
+$('logout').onclick=()=>{localStorage.removeItem('lc_login');location.reload()};
+function openPay(type){$('modalTitle').textContent=type+' · 创建收款订单';$('modalBody').innerHTML=`<label>收款金额</label><input id="payAmount" type="number" min="0.01" step="0.01" placeholder="${type==='USDT'?'请输入 USDT 数量':'请输入人民币金额'}"><label>订单备注</label><textarea id="payNote" placeholder="请输入订单备注"></textarea>${type==='USDT'?'<label>网络</label><select id="network"><option>TRC20</option></select>':''}<button class="primary" onclick="createOrder('${type}')">创建收款订单</button>`;$('modal').classList.add('show')}
+function createOrder(type){let a=parseFloat($('payAmount').value);if(!a){alert('请输入收款金额');return}let id=(type==='微信支付'?'WX':type==='支付宝'?'ZFB':'USDT')+Date.now().toString().slice(-10);state.orders.unshift({id,type,amount:a,note:$('payNote').value.trim()||'无备注',status:'待支付',time:new Date().toLocaleString()});save();closeModal();renderOrders();alert('订单创建成功：'+id)}
+function renderOrders(){let q=($('orderSearch')?.value||'').toLowerCase();let arr=state.orders.filter(o=>(o.id+o.type+o.note).toLowerCase().includes(q));if(!arr.length){$('orderList').innerHTML='<div class="row"><span class="muted">暂无订单</span></div>';return}$('orderList').innerHTML=arr.map(o=>`<button class="row" style="width:100%;text-align:left;background:#fff" onclick="orderDetail('${o.id}')"><span><b>${o.type}</b><br><small class="muted">${o.id} · ${o.time}</small></span><span><b>¥${o.amount.toFixed(2)}</b><br><small class="tag">${o.status}</small></span></button>`).join('')}
+$('orderSearch')?.addEventListener('input',renderOrders);
+function orderDetail(id){let o=state.orders.find(x=>x.id===id);if(!o)return;$('modalTitle').textContent='订单详情';$('modalBody').innerHTML=`<div class="card"><p>订单号</p><h3>${o.id}</h3><p>支付方式：${o.type}</p><p>金额：<b>¥${o.amount.toFixed(2)}</b></p><p>备注：${o.note}</p><p>状态：<span class="tag">${o.status}</span></p><p>创建时间：${o.time}</p>${o.type==='USDT'?'<p>网络：TRC20</p><p>收款地址：TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</p>':'<div class="qr"></div>'}</div><div class="actions"><button class="secondary" onclick="closeModal()">关闭</button><button class="primary" style="margin:0" onclick="alert('演示模式：已复制收款信息')">复制收款信息</button></div>`;$('modal').classList.add('show')}
+function openInfo(t){$('modalTitle').textContent=t;let body=t==='商户资料'?'<p><b>商户名称：</b>林池商行</p><p><b>商户 ID：</b>LC10086</p><p><b>联系人：</b>已登记</p><p><b>账户状态：</b>已认证</p>':t==='USDT 地址'?'<p><b>网络：</b>TRC20</p><p style="word-break:break-all"><b>地址：</b>TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</p><button class="primary" onclick="alert(\\'演示模式：已复制地址\\')">复制 USDT 地址</button>':'<div class="qr"></div><p style="text-align:center" class="muted">商户专用收款二维码（演示）</p><button class="primary" onclick="alert(\\'演示模式：已保存二维码\\')">保存二维码</button>';$('modalBody').innerHTML=body;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script>
+</body></html>
